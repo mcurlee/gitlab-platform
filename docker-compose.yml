@@ -1,0 +1,12 @@
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:latest
+    container_name: gitlab
+    ports:
+      - "8929:8929"
+      - "2424:22"
+    volumes:
+      - ./config/gitlab:/etc/gitlab
+      - ./logs/gitlab:/var/log/gitlab
+      - ./data/gitlab:/var/opt/gitlab
+    restart: unless-stopped
